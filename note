@@ -3,11 +3,44 @@
     + luồng chạy: ts -> ts compiler -> js (vì brower k hiểu ts -> nó cần ts compiler để chuyển sang js)
     + lý do nên dùng -> giúp ép kiểu dữ liệu chặt chẽ hơn -> hạn chế bugs
     + -> nó sẽ giúp ta phát hiện ra lỗi trc khi conplie code
+
+- type & interfaces & class
+| Đặc điểm                  | `type`                                | `interface`                 | `class`                             |
+| ------------------------- | ---------------------------           | --------------------------- | ----------------------------------- |
+| Mục đích                  | Định nghĩa kiểu alias (bí danh kiểu)  | Mô tả cấu trúc object/class | Tạo object, định nghĩa kiểu + logic |
+| Có thể extends/implements | Chỉ intersection (`&`)                | Có, nhiều interface         | Có, class hoặc interface            |
+                                                                                                     -> kế thừa đc cả từ interfaces                   
+| Hỗ trợ union              | ✅                                    | ❌                           | ❌                                |
+| Hỗ trợ merge declaration  | ❌                                    | ✅                           | ❌                                |
+| Tạo instance              | ❌                                     | ❌                           | ✅                                |
+| Phù hợp cho               | Type phức tạp, union, tuple               | API, object shape, contract | OOP, có logic, instance             |
++ type = linh hoạt, cho type phức tạp.
++ interface = cấu trúc, dễ mở rộng, dùng cho object hoặc class contract.
++ class = logic + type, để tạo instance.
+
+- class *
+    + Class là blueprint cho object.
+    + Có constructor, properties, methods.
+    + Hỗ trợ access modifiers: public, private, protected.
+    + Hỗ trợ readonly, getter/setter, inheritance.
+    + Có thể kết hợp với interface để type-safe hơn.
+- modules *
+- interface with class
+- rendering an HTML template 
+
 note: 
     + từ node 22 -> đã hỗ trợ chạy ts trực tiếp -> kh cần ts-node 
     + ts-node(node.js + ts compiler) -> nếu không có ts-node ta sẽ phải dịch ts -> js rồi chạy js
+    
+    + không thể chạy trực tiếp ts trên trình duyệt
+        - ta phải chuyển ts -> js rồi link js sang html : npx tsx file.ts -> để tạo ra 1 file js
+        - dùng vite/webpack/parcel/esbuild..
 
+    + nếu muốn chỉ khai báo kiểu không gán ngay -> dùng let / type
 error:
     + để tránh lỗi redeclare -> ném const, let vào scope-blocked vì :
         - khi biên dịch -> ts coi tất cả các file trong project là 1 scope nếu kh dùng mocules
         -> biến trong file 2 trùng file 1 -> lỗi
+
+// tìm hiểu
+- tsc init

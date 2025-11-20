@@ -1,4 +1,4 @@
-// khai báo func cơ bản trong ts 
+{// khai báo func cơ bản trong ts 
 // + ta có thể set types cho các arg và cả giá trị trả về
 // + đôi khi giá trị trả về không cần set types -> vì ts nó có thể suy ra types sẽ trả về được
 function add(a: number, b:number): number{
@@ -13,3 +13,7 @@ function greet(name: string, age?: number|string){
 }
 
 greet("vu")
+
+//tham số có giá trị mặc định -> tương tự js
+
+}
