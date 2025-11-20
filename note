@@ -1,0 +1,13 @@
+- typeScript là gì
+    + phát triển lên từ js -> bổ sung chủ yếu là các cú pháp mới để hỗ trợ types(các kiểu dữ liệu)
+    + luồng chạy: ts -> ts compiler -> js (vì brower k hiểu ts -> nó cần ts compiler để chuyển sang js)
+    + lý do nên dùng -> giúp ép kiểu dữ liệu chặt chẽ hơn -> hạn chế bugs
+    + -> nó sẽ giúp ta phát hiện ra lỗi trc khi conplie code
+note: 
+    + từ node 22 -> đã hỗ trợ chạy ts trực tiếp -> kh cần ts-node 
+    + ts-node(node.js + ts compiler) -> nếu không có ts-node ta sẽ phải dịch ts -> js rồi chạy js
+
+error:
+    + để tránh lỗi redeclare -> ném const, let vào scope-blocked vì :
+        - khi biên dịch -> ts coi tất cả các file trong project là 1 scope nếu kh dùng mocules
+        -> biến trong file 2 trùng file 1 -> lỗi
